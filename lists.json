@@ -1,0 +1,830 @@
+{
+ "sections": [
+  {
+   "id": "produce",
+   "emoji": "🍎",
+   "name": "Fruit & vegetables",
+   "short": "Produce"
+  },
+  {
+   "id": "bakery",
+   "emoji": "🍞",
+   "name": "Bakery",
+   "short": "Bakery"
+  },
+  {
+   "id": "chilled",
+   "emoji": "🧀",
+   "name": "Dairy, eggs & chilled",
+   "short": "Chilled"
+  },
+  {
+   "id": "meat",
+   "emoji": "🥩",
+   "name": "Meat & fish",
+   "short": "Meat & fish"
+  },
+  {
+   "id": "jars",
+   "emoji": "🥫",
+   "name": "Jars & cans",
+   "short": "Jars & cans"
+  },
+  {
+   "id": "baking",
+   "emoji": "🧁",
+   "name": "Baking",
+   "short": "Baking"
+  },
+  {
+   "id": "dry",
+   "emoji": "🍚",
+   "name": "Rice, oil, spices & tea",
+   "short": "Rice, oil, spices"
+  },
+  {
+   "id": "snacks",
+   "emoji": "🥨",
+   "name": "Snacks & sweets",
+   "short": "Snacks"
+  },
+  {
+   "id": "drinks",
+   "emoji": "🍷",
+   "name": "Drinks",
+   "short": "Drinks"
+  },
+  {
+   "id": "frozen",
+   "emoji": "🧊",
+   "name": "Frozen",
+   "short": "Frozen"
+  },
+  {
+   "id": "household",
+   "emoji": "🧻",
+   "name": "Household",
+   "short": "Household"
+  }
+ ],
+ "lists": [
+  {
+   "id": "christmas-2026",
+   "title": "Christmas 2026",
+   "date": "2026-12-24",
+   "updated": "2026-12-23T23:36:59+01:00",
+   "notes": [
+    "Shops usually close early on 24 December and stay shut on the 25th and 26th. Check your store's hours.",
+    "Look at the corn, salt and spices at home before you leave."
+   ],
+   "items": [
+    {
+     "id": "small-potatoes",
+     "section": "produce",
+     "name": "Small potatoes",
+     "buy": "4 kg",
+     "uses": [
+      {
+       "recipe": "Raclette",
+       "amounts": [
+        "4 kg"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "broccoli",
+     "section": "produce",
+     "name": "Broccoli",
+     "buy": "2 big heads",
+     "uses": [
+      {
+       "recipe": "Meals 24th/25th",
+       "amounts": [
+        "2 big heads"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "carrots",
+     "section": "produce",
+     "name": "Carrots",
+     "buy": "1 bag",
+     "uses": [
+      {
+       "recipe": "Meals 24th/25th",
+       "amounts": [
+        "1 bag"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "avocados",
+     "section": "produce",
+     "name": "Avocados",
+     "buy": "4",
+     "uses": [
+      {
+       "recipe": "Extra",
+       "amounts": [
+        "2 ripe",
+        "2 for Sunday"
+       ]
+      }
+     ],
+     "note": "2 ripe now, 2 still firm so they last until Sunday."
+    },
+    {
+     "id": "fresh-figs",
+     "section": "produce",
+     "name": "Fresh figs",
+     "buy": "500 g",
+     "uses": [
+      {
+       "recipe": "Raclette",
+       "amounts": [
+        "500 g (?)"
+       ]
+      }
+     ],
+     "note": "≈ 10 figs. Out of season: dried figs are the backup."
+    },
+    {
+     "id": "mandarins",
+     "section": "produce",
+     "name": "Mandarins",
+     "buy": "1 bag",
+     "uses": [
+      {
+       "recipe": "Raclette",
+       "amounts": [
+        "1 bag"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dates",
+     "section": "produce",
+     "name": "Dates",
+     "buy": "3 packs",
+     "uses": [
+      {
+       "recipe": "Raclette",
+       "amounts": [
+        "2–3 packs"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "bread",
+     "section": "bakery",
+     "name": "Bread",
+     "buy": "1 large",
+     "uses": [
+      {
+       "recipe": "Meals 24th/25th",
+       "amounts": [
+        "1 large"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "raclette-cheese",
+     "section": "chilled",
+     "name": "Raclette cheese, sliced",
+     "buy": "≈ 2 kg",
+     "uses": [
+      {
+       "recipe": "Raclette",
+       "amounts": [
+        "66 slices"
+       ],
+       "note": "11 people × 6 slices"
+      }
+     ],
+     "note": "At ≈ 30 g per slice."
+    },
+    {
+     "id": "bacon",
+     "section": "chilled",
+     "name": "Bacon",
+     "buy": "5 packs",
+     "uses": [
+      {
+       "recipe": "Raclette",
+       "amounts": [
+        "4–5 packs"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "whole-milk",
+     "section": "chilled",
+     "name": "Whole milk",
+     "buy": "1 l + 500 ml",
+     "uses": [
+      {
+       "recipe": "Chicha",
+       "amounts": [
+        "1.08 l",
+        "4½ cups"
+       ]
+      }
+     ],
+     "need": "1.08 l"
+    },
+    {
+     "id": "unsalted-butter",
+     "section": "chilled",
+     "name": "Unsalted butter",
+     "buy": "2 × 250 g",
+     "uses": [
+      {
+       "recipe": "Christmas Cookies",
+       "amounts": [
+        "170 g",
+        "¾ cup",
+        "12 tbsp"
+       ]
+      },
+      {
+       "recipe": "Amish Cookies",
+       "amounts": [
+        "225 g",
+        "240 ml",
+        "1 cup"
+       ]
+      }
+     ],
+     "need": "395 g"
+    },
+    {
+     "id": "eggs",
+     "section": "chilled",
+     "name": "Eggs",
+     "buy": "10-pack + 6-pack",
+     "uses": [
+      {
+       "recipe": "Christmas Cookies",
+       "amounts": [
+        "1 large"
+       ]
+      },
+      {
+       "recipe": "Amish Cookies",
+       "amounts": [
+        "2 large"
+       ]
+      },
+      {
+       "recipe": "Meals 24th/25th",
+       "amounts": [
+        "10"
+       ]
+      }
+     ],
+     "need": "13",
+     "note": "Large ones for the cookies."
+    },
+    {
+     "id": "tortilla-de-patatas",
+     "section": "chilled",
+     "name": "Tortilla de patatas",
+     "buy": "2",
+     "uses": [
+      {
+       "recipe": "Meals 24th/25th",
+       "amounts": [
+        "2"
+       ]
+      }
+     ],
+     "note": "Assumed ready-made."
+    },
+    {
+     "id": "roesti",
+     "section": "chilled",
+     "name": "Rösti, pre-prepared",
+     "buy": "1",
+     "uses": [
+      {
+       "recipe": "Meals 24th/25th",
+       "amounts": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "pickles",
+     "section": "jars",
+     "name": "Pickles",
+     "buy": "5 jars",
+     "uses": [
+      {
+       "recipe": "Raclette",
+       "amounts": [
+        "4–5 jars"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "artichoke-hearts",
+     "section": "jars",
+     "name": "Artichoke hearts",
+     "buy": "5 jars",
+     "uses": [
+      {
+       "recipe": "Raclette",
+       "amounts": [
+        "4–5 jars"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "caramelized-pears",
+     "section": "jars",
+     "name": "Caramelized pears",
+     "buy": "10",
+     "uses": [
+      {
+       "recipe": "Raclette",
+       "amounts": [
+        "10"
+       ]
+      }
+     ],
+     "note": "Assumed ready-made."
+    },
+    {
+     "id": "small-corn",
+     "section": "jars",
+     "name": "Small corn",
+     "buy": "Check at home",
+     "uses": [
+      {
+       "recipe": "Raclette",
+       "note": "we have a lot"
+      }
+     ],
+     "note": "Check the quality of the corn at home first."
+    },
+    {
+     "id": "canned-tomatoes",
+     "section": "jars",
+     "name": "Canned tomatoes",
+     "buy": "2 cans",
+     "uses": [
+      {
+       "recipe": "Meals 24th/25th",
+       "amounts": [
+        "2 cans"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sardines",
+     "section": "jars",
+     "name": "Sardines",
+     "buy": "6 × 90 g cans",
+     "uses": [
+      {
+       "recipe": "Meals 24th/25th",
+       "amounts": [
+        "6 × 90 g cans"
+       ]
+      }
+     ],
+     "need": "540 g"
+    },
+    {
+     "id": "anchovies",
+     "section": "jars",
+     "name": "Anchovies",
+     "buy": "1 can",
+     "uses": [
+      {
+       "recipe": "Meals 24th/25th",
+       "amounts": [
+        "1 can"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "capers",
+     "section": "jars",
+     "name": "Capers",
+     "buy": "1 jar",
+     "uses": [
+      {
+       "recipe": "Meals 24th/25th",
+       "amounts": [
+        "1 jar"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "black-olives",
+     "section": "jars",
+     "name": "Black olives, pitted",
+     "buy": "1 bag",
+     "uses": [
+      {
+       "recipe": "Meals 24th/25th",
+       "amounts": [
+        "1 bag"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "plain-flour",
+     "section": "baking",
+     "name": "Plain flour",
+     "buy": "1 kg",
+     "uses": [
+      {
+       "recipe": "Christmas Cookies",
+       "amounts": [
+        "281 g",
+        "2¼ cups"
+       ],
+       "note": "plus extra for rolling"
+      },
+      {
+       "recipe": "Amish Cookies",
+       "amounts": [
+        "560 g",
+        "1080 ml",
+        "4½ cups"
+       ]
+      }
+     ],
+     "need": "841 g + rolling"
+    },
+    {
+     "id": "granulated-sugar",
+     "section": "baking",
+     "name": "Granulated sugar",
+     "buy": "1 kg",
+     "uses": [
+      {
+       "recipe": "Chicha",
+       "amounts": [
+        "300 g",
+        "360 ml",
+        "1½ cups"
+       ],
+       "note": "optional"
+      },
+      {
+       "recipe": "Christmas Cookies",
+       "amounts": [
+        "150 g",
+        "¾ cup"
+       ]
+      },
+      {
+       "recipe": "Amish Cookies",
+       "amounts": [
+        "200 g",
+        "240 ml",
+        "1 cup"
+       ]
+      }
+     ],
+     "need": "650 g"
+    },
+    {
+     "id": "icing-sugar",
+     "section": "baking",
+     "name": "Icing sugar",
+     "buy": "500 g",
+     "uses": [
+      {
+       "recipe": "Christmas Cookies",
+       "amounts": [
+        "360 g",
+        "3 cups"
+       ]
+      },
+      {
+       "recipe": "Amish Cookies",
+       "amounts": [
+        "120 g",
+        "240 ml",
+        "1 cup"
+       ]
+      }
+     ],
+     "need": "480 g"
+    },
+    {
+     "id": "vanilla-extract",
+     "section": "baking",
+     "name": "Vanilla extract",
+     "buy": "≥ 41 ml",
+     "uses": [
+      {
+       "recipe": "Chicha",
+       "amounts": [
+        "23 ml",
+        "1½ tbsp"
+       ]
+      },
+      {
+       "recipe": "Christmas Cookies",
+       "amounts": [
+        "12.5 ml",
+        "2½ tsp"
+       ],
+       "note": "2 tsp dough, ½ tsp icing"
+      },
+      {
+       "recipe": "Amish Cookies",
+       "amounts": [
+        "5 ml",
+        "1 tsp"
+       ]
+      }
+     ],
+     "need": "≈ 41 ml",
+     "note": "Bottles are often small: check the size."
+    },
+    {
+     "id": "condensed-milk",
+     "section": "baking",
+     "name": "Sweetened condensed milk",
+     "buy": "2 × 300 g",
+     "uses": [
+      {
+       "recipe": "Chicha",
+       "amounts": [
+        "1½ × 300 g cans"
+       ],
+       "note": "includes ≈ 45 ml / 3 tbsp to garnish"
+      }
+     ],
+     "need": "450 g"
+    },
+    {
+     "id": "almond-splinters",
+     "section": "baking",
+     "name": "Almond splinters/chunks",
+     "buy": "1 bag",
+     "uses": [
+      {
+       "recipe": "Meals 24th/25th",
+       "amounts": [
+        "1 bag"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "baking-powder",
+     "section": "baking",
+     "name": "Baking powder",
+     "buy": "1 small pack",
+     "uses": [
+      {
+       "recipe": "Christmas Cookies",
+       "amounts": [
+        "2.5 ml",
+        "½ tsp"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "baking-soda",
+     "section": "baking",
+     "name": "Baking soda (Natron)",
+     "buy": "1 small pack",
+     "uses": [
+      {
+       "recipe": "Amish Cookies",
+       "amounts": [
+        "5 ml",
+        "1 tsp"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "cream-of-tartar",
+     "section": "baking",
+     "name": "Cream of tartar (Weinstein)",
+     "buy": "1 small pack",
+     "uses": [
+      {
+       "recipe": "Amish Cookies",
+       "amounts": [
+        "5 ml",
+        "1 tsp"
+       ]
+      }
+     ],
+     "note": "None there? Use 10 ml / 2 tsp lemon juice."
+    },
+    {
+     "id": "corn-syrup",
+     "section": "baking",
+     "name": "Light corn syrup",
+     "buy": "1 small bottle",
+     "uses": [
+      {
+       "recipe": "Christmas Cookies",
+       "amounts": [
+        "10 ml",
+        "2 tsp"
+       ]
+      }
+     ],
+     "note": "Glucose syrup works too."
+    },
+    {
+     "id": "almond-extract",
+     "section": "baking",
+     "name": "Almond extract",
+     "buy": "1 small bottle",
+     "uses": [
+      {
+       "recipe": "Christmas Cookies",
+       "amounts": [
+        "1.25–2.5 ml",
+        "¼–½ tsp"
+       ]
+      }
+     ],
+     "optional": true,
+     "note": "Swiss bitter almond aroma is much stronger: only a few drops."
+    },
+    {
+     "id": "gel-colouring",
+     "section": "baking",
+     "name": "Gel food colouring",
+     "buy": "3 colours",
+     "uses": [
+      {
+       "recipe": "Christmas Cookies",
+       "amounts": [
+        "3 types"
+       ]
+      }
+     ],
+     "optional": true
+    },
+    {
+     "id": "sprinkles",
+     "section": "baking",
+     "name": "Sprinkles",
+     "buy": "1–2 packs",
+     "uses": [
+      {
+       "recipe": "Christmas Cookies"
+      }
+     ],
+     "optional": true
+    },
+    {
+     "id": "rice",
+     "section": "dry",
+     "name": "Rice",
+     "buy": "500 g",
+     "uses": [
+      {
+       "recipe": "Chicha",
+       "amounts": [
+        "285 g",
+        "360 ml",
+        "1½ cups"
+       ]
+      }
+     ],
+     "need": "285 g"
+    },
+    {
+     "id": "rapeseed-oil",
+     "section": "dry",
+     "name": "Rapeseed oil",
+     "buy": "500 ml",
+     "uses": [
+      {
+       "recipe": "Amish Cookies",
+       "amounts": [
+        "240 ml",
+        "1 cup"
+       ]
+      }
+     ],
+     "need": "240 ml"
+    },
+    {
+     "id": "cinnamon-sticks",
+     "section": "dry",
+     "name": "Cinnamon sticks",
+     "buy": "1 pack",
+     "uses": [
+      {
+       "recipe": "Chicha",
+       "amounts": [
+        "1½ sticks"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ground-cinnamon",
+     "section": "dry",
+     "name": "Ground cinnamon",
+     "buy": "1 jar",
+     "uses": [
+      {
+       "recipe": "Chicha",
+       "amounts": [
+        "to taste"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "salt",
+     "section": "dry",
+     "name": "Salt",
+     "buy": "Check at home",
+     "uses": [
+      {
+       "recipe": "Christmas Cookies",
+       "amounts": [
+        "1.25 ml",
+        "¼ tsp"
+       ],
+       "note": "plus 1 pinch"
+      }
+     ]
+    },
+    {
+     "id": "gluehwein-tea",
+     "section": "dry",
+     "name": "Naturaplan Bio Fairtrade Glühwein Gewürz Tee",
+     "buy": "1 pack",
+     "uses": [
+      {
+       "recipe": "Mulled wine"
+      }
+     ]
+    },
+    {
+     "id": "dry-white-wine",
+     "section": "drinks",
+     "name": "Dry white wine",
+     "buy": "4 bottles",
+     "uses": [
+      {
+       "recipe": "Raclette",
+       "amounts": [
+        "3–4 bottles"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "red-wine",
+     "section": "drinks",
+     "name": "Red wine, solid but inexpensive",
+     "buy": "≈ 3 bottles",
+     "uses": [
+      {
+       "recipe": "Mulled wine"
+      }
+     ],
+     "note": "Estimate: 11 glasses of 200 ml."
+    },
+    {
+     "id": "crushed-ice",
+     "section": "frozen",
+     "name": "Crushed ice",
+     "buy": "1 bag",
+     "uses": [
+      {
+       "recipe": "Chicha"
+      }
+     ],
+     "note": "Or make it at home."
+    }
+   ]
+  }
+ ]
+}

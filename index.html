@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shopping Lists</title>
+<meta name="description" content="Personal shopping lists, sorted by supermarket section.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#003f4f">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script>try{var t=JSON.parse(localStorage.getItem("sl-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<style>
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-display:swap;src:url(fonts/atkinson-400.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-display:swap;src:url(fonts/atkinson-700.woff2) format("woff2")}
+@font-face{font-family:"Fraunces";font-weight:100 900;font-display:swap;src:url(fonts/fraunces.woff2) format("woff2")}
+:root{
+  --bg:#fff;--surface:#f2f9fa;--surface-2:#e4f3f5;--ink:#0f2a31;--muted:#4b6268;--line:#d3e5e8;
+  --deep:#003f4f;--teal:#006f7f;--aqua:#00cfcf;--accent:#006f7f;--done:#667f85;--warn-bg:#fff3d6;--warn-ink:#6b4700;
+  --bar:3.5rem;
+  --body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#06191e;--surface:#0b262d;--surface-2:#103540;--ink:#e9f5f6;--muted:#a3bfc4;--line:#1c444e;
+  --accent:#5fe3e3;--done:#7f9ca2;--warn-bg:#3b2f10;--warn-ink:#ffdf9a;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#06191e;--surface:#0b262d;--surface-2:#103540;--ink:#e9f5f6;--muted:#a3bfc4;--line:#1c444e;
+  --accent:#5fe3e3;--done:#7f9ca2;--warn-bg:#3b2f10;--warn-ink:#ffdf9a;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{font-size:106.25%;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.45;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--aqua);outline-offset:2px;border-radius:4px}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1rem}
+
+.appbar{position:sticky;top:0;z-index:30;background:var(--deep);color:#fff;padding-top:env(safe-area-inset-top)}
+.appbar .wrap{height:var(--bar);display:flex;align-items:center;gap:.25rem}
+.brand{flex:1;min-width:0;display:flex;align-items:center;gap:.5rem;color:inherit;text-decoration:none;font-family:var(--display);font-weight:650;font-size:1.2rem}
+.brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand svg{flex:none}
+.ib{flex:none;display:inline-flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;border:0;border-radius:50%;background:none;color:#fff;cursor:pointer}
+.ib[aria-pressed="true"]{background:var(--aqua);color:var(--deep)}
+.ib svg,.brand svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+h1{font-family:var(--display);font-weight:650;font-size:clamp(1.8rem,6vw,2.6rem);line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.head{padding-top:1.4rem;padding-bottom:1rem}
+.head p{margin:.4rem 0 0;color:var(--muted)}
+.meter{height:.45rem;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--teal);border-radius:99px;transition:width .2s}
+
+/* overview */
+.group{font-family:var(--display);font-weight:650;font-size:1.3rem;margin:1.2rem 0 .7rem}
+.cards{list-style:none;margin:0;padding:0;display:grid;gap:.75rem}
+@media(min-width:44rem){.cards{grid-template-columns:1fr 1fr}}
+.card{display:block;height:100%;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none}
+.card:hover{background:var(--surface)}
+.card h3{font-family:var(--display);font-weight:650;font-size:1.25rem;line-height:1.25;margin:0}
+.card p{margin:.2rem 0 .8rem;color:var(--muted);font-size:.92rem}
+.card .st{display:block;margin-top:.45rem;font-size:.9rem;font-weight:700}
+
+/* list */
+.notes{margin:0 0 1rem;padding:.75rem 1rem;border-radius:12px;background:var(--surface)}
+.notes summary{font-weight:700;cursor:pointer}
+.notes ul{margin:.5rem 0 0;padding-left:1.1rem}
+.notes li{margin:.3rem 0}
+.tools{position:sticky;top:calc(var(--bar) + env(safe-area-inset-top));z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:.6rem 0 .55rem}
+.tools .r1{display:flex;align-items:center;gap:.6rem}
+.count{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tools .meter{flex:1}
+.chips{display:flex;gap:.45rem;overflow-x:auto;margin-top:.55rem;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:.35rem;height:2.6rem;padding:0 .8rem;border:1px solid var(--line);border-radius:99px;background:var(--bg);font-size:.95rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.chip .n{color:var(--muted);font-weight:400}
+.chip.all{color:var(--done);background:var(--surface)}
+.opts{display:flex;flex-wrap:wrap;gap:.5rem;padding:.9rem 0 0}
+.opt{height:2.6rem;padding:0 .8rem;border:1px solid var(--line);border-radius:6px;background:var(--surface);font-size:.92rem;cursor:pointer}
+.opt[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+.sec{padding-top:1.4rem;scroll-margin-top:calc(var(--bar) + 6.2rem + env(safe-area-inset-top))}
+.sec h2{display:flex;align-items:baseline;gap:.5rem;font-family:var(--display);font-weight:650;font-size:1.35rem;margin:0;padding-bottom:.4rem;border-bottom:3px solid var(--teal)}
+.sec h2 .n{margin-left:auto;font:400 .9rem var(--body);color:var(--muted)}
+.cols{display:none}
+.items{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:1.6rem minmax(0,1.25fr) minmax(0,1fr);column-gap:.75rem;width:100%;min-height:3.5rem;padding:.75rem .15rem;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer;align-items:start;-webkit-tap-highlight-color:transparent}
+.box{width:1.6rem;height:1.6rem;border:2px solid var(--accent);border-radius:6px;display:flex;align-items:center;justify-content:center}
+.name{font-weight:700;font-size:1.08rem;overflow-wrap:anywhere}
+.opt-tag{font-weight:400;font-size:.85rem;color:var(--muted)}
+.buy{font-weight:700;text-align:right;color:var(--accent);overflow-wrap:anywhere}
+.need{display:none;font-weight:400;font-size:.85rem;color:var(--muted)}
+.uses,.hint,.changed{grid-column:2/-1;font-size:.9rem;color:var(--muted)}
+.uses{margin-top:.1rem}
+.use{display:none}
+.use b{color:var(--ink)}
+.hint{margin-top:.25rem;color:var(--ink)}
+.changed{justify-self:start;margin-top:.35rem;padding:.15rem .55rem;border-radius:6px;background:var(--warn-bg);color:var(--warn-ink);font-weight:700}
+.amounts .use{display:block;margin-top:.15rem}
+.amounts .who{display:none}
+.amounts .need{display:block}
+.row[aria-checked="true"] .box{background:var(--teal);border-color:var(--teal)}
+.row[aria-checked="true"] .box::after{content:"";width:.42rem;height:.8rem;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-1px) rotate(45deg)}
+.row[aria-checked="true"] :is(.name,.buy,.uses,.hint,.use b){color:var(--done)}
+.row[aria-checked="true"] .name{text-decoration:line-through;text-decoration-thickness:2px}
+.hide-done li.done,.hide-done .sec.complete{display:none}
+.alldone{padding:2.5rem 0;text-align:center;font-family:var(--display);font-size:1.3rem}
+.foot{padding:2rem 0 4rem;color:var(--muted);font-size:.88rem}
+.msg{padding:3rem 0;text-align:center;color:var(--muted)}
+/* wide screens: a real four-column table */
+@media(min-width:48rem){
+  .cols,.row{grid-template-columns:1.6rem 1.3fr 2fr 1.2fr;column-gap:1rem}
+  .cols{display:grid;padding:.5rem .15rem;font-size:.85rem;color:var(--muted);border-bottom:1px solid var(--line)}
+  .cols span:first-child{grid-column:2}
+  .row .uses{grid-column:3;grid-row:1;margin:0}
+  .row .buy{grid-column:4;grid-row:1;text-align:left}
+  .row .hint,.row .changed{grid-column:2/-1}
+  .use{display:block}.who{display:none}.need{display:block}
+  .o-amounts{display:none}
+}
+.toast{position:fixed;z-index:50;left:50%;bottom:calc(1.25rem + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:.75rem;width:max-content;max-width:calc(100% - 2rem);background:var(--deep);color:#fff;padding:.6rem 1rem;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.3)}
+.toast button{border:0;border-radius:99px;min-height:2.4rem;padding:0 1rem;background:var(--aqua);color:#003f4f;font-weight:700;cursor:pointer}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.appbar,.tools,.opts,.toast{display:none!important}.row{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="appbar"><div class="wrap">
+  <a class="brand" href="#/" id="brand"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" id="brandIcon"></svg><span id="brandText">Shopping Lists</span></a>
+  <button class="ib" id="wakeBtn" type="button" aria-pressed="false" aria-label="Keep screen on" title="Keep screen on" hidden><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></button>
+  <button class="ib" id="sizeBtn" type="button" aria-label="Change text size" title="Change text size"><b>A+</b></button>
+  <button class="ib" id="themeBtn" type="button" aria-label="Switch light or dark mode" title="Switch light or dark mode"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+</div></header>
+<main class="wrap" id="app"><p class="msg">Loading your lists…</p></main>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+/* The lists live in lists.json (edit them with shopping_tool.py, not by hand).
+   Ticks are saved on this device only, as {itemId: "amount to buy when ticked"}.
+   If that amount changes later, the item becomes open again and says so. */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mem = {};
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); if (v !== null) return JSON.parse(v); }catch(e){} return k in mem ? mem[k] : d; },
+  set(k, v){ mem[k] = v; try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+let data = null, raw = "", lastLoad = 0;
+
+/* ---------- ticks ---------- */
+const tKey = l => "sl-ticks:" + l.id;
+const ticks = l => store.get(tKey(l), {});
+const isDone = (t, i) => t[i.id] === i.buy;
+const doneCount = l => { const t = ticks(l); return l.items.filter(i => isDone(t, i)).length; };
+
+/* ---------- toast ---------- */
+let toastT;
+function toast(text, label, fn){
+  const el = $("#toast"); clearTimeout(toastT);
+  el.textContent = text;
+  if (label){ const b = document.createElement("button"); b.textContent = label; b.onclick = () => { el.hidden = true; fn(); }; el.append(b); }
+  el.hidden = false; toastT = setTimeout(() => el.hidden = true, label ? 7000 : 2600);
+}
+
+/* ---------- dates ---------- */
+const day = s => new Date(s + "T12:00:00");
+const fmtDay = s => day(s).toLocaleDateString("en-GB", {weekday:"long", day:"numeric", month:"long", year:"numeric"});
+const fmtTime = s => new Date(s).toLocaleString("en-GB", {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"});
+const today = () => { const d = new Date(); return [d.getFullYear(), String(d.getMonth()+1).padStart(2,"0"), String(d.getDate()).padStart(2,"0")].join("-"); };
+const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+
+/* ---------- overview ---------- */
+function overview(){
+  const card = l => { const d = doneCount(l), n = l.items.length;
+    return `<li><a class="card" href="#/${l.id}"><h3>${esc(l.title)}</h3><p>${fmtDay(l.date)}</p>
+      <div class="meter"><i style="width:${pct(d,n)}%"></i></div><span class="st">${n && d === n ? "All done" : d ? `${d} of ${n} ticked` : `${n} items`}</span></a></li>`; };
+  const now = today(), up = data.lists.filter(l => l.date >= now).sort((a,b) => a.date.localeCompare(b.date)),
+        old = data.lists.filter(l => l.date < now).sort((a,b) => b.date.localeCompare(a.date));
+  const grp = (t, ls) => ls.length ? `<h2 class="group">${t}</h2><ul class="cards">${ls.map(card).join("")}</ul>` : "";
+  $("#app").innerHTML = `<div class="head"><h1>Shopping Lists</h1></div>${grp("Coming up", up)}${grp("Earlier", old)}
+    ${data.lists.length ? "" : `<p class="msg">No lists yet. Ask Claude to add one.</p>`}
+    <p class="foot">Ticks are saved on this device only.</p>`;
+}
+
+/* ---------- one list ---------- */
+const amt = u => esc([(u.amounts || []).join(" / "), u.note].filter(Boolean).join(", "));
+function row(i, t){
+  const done = isDone(t, i), changed = !done && i.id in t;
+  return `<li class="${done ? "done" : ""}"><button class="row" type="button" role="checkbox" aria-checked="${done}" data-id="${i.id}">
+    <span class="box"></span>
+    <span class="name">${esc(i.name)}${i.optional ? ` <span class="opt-tag">optional</span>` : ""}</span>
+    <span class="buy">${esc(i.buy)}${i.need ? `<span class="need">Needed: ${esc(i.need)}</span>` : ""}</span>
+    <span class="uses"><span class="who">${esc(i.uses.map(u => u.recipe).join(" · "))}</span>${i.uses.map(u => `<span class="use"><b>${esc(u.recipe)}:</b> ${amt(u) || "not specified"}</span>`).join("")}</span>
+    ${i.note ? `<span class="hint">${esc(i.note)}</span>` : ""}
+    ${changed ? `<span class="changed">Amount changed, was: ${esc(t[i.id])}</span>` : ""}
+  </button></li>`;
+}
+function listView(l){
+  const t = ticks(l), secs = data.sections.map(s => ({...s, items: l.items.filter(i => i.section === s.id)})).filter(s => s.items.length);
+  $("#app").innerHTML = `<div class="head"><h1>${esc(l.title)}</h1><p>${fmtDay(l.date)} · updated ${fmtTime(l.updated)}</p></div>
+    ${l.notes?.length ? `<details class="notes"><summary>Before you go (${l.notes.length})</summary><ul>${l.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul></details>` : ""}
+    <div class="tools"><div class="r1"><span class="count" id="count" aria-live="polite"></span><div class="meter"><i id="bar"></i></div></div>
+      <nav class="chips" aria-label="Jump to section">${secs.map(s => `<button class="chip" type="button" data-sec="${s.id}">${s.emoji} ${esc(s.short || s.name)} <span class="n"></span></button>`).join("")}</nav></div>
+    <div class="opts"><button class="opt" id="oHide" type="button">Hide ticked</button><button class="opt o-amounts" id="oAmt" type="button">Amounts</button><button class="opt" id="oReset" type="button">Clear ticks</button></div>
+    <div id="secs">${secs.map(s => `<section class="sec" id="s-${s.id}"><h2><span>${s.emoji}</span> ${esc(s.name)} <span class="n"></span></h2>
+      <div class="cols" aria-hidden="true"><span>Ingredient</span><span>Amount for recipe</span><span>Total to buy</span></div>
+      <ul class="items">${s.items.map(i => row(i, t)).join("")}</ul></section>`).join("")}</div>
+    <p class="alldone" id="allDone" hidden>Everything is in the basket.</p>
+    <p class="foot">Ticks are saved on this device only.</p>`;
+  const opts = () => {
+    const h = store.get("sl-hide", false), a = store.get("sl-amounts", false);
+    $("#secs").classList.toggle("hide-done", h); $("#secs").classList.toggle("amounts", a);
+    $("#oHide").setAttribute("aria-pressed", h); $("#oAmt").setAttribute("aria-pressed", a);
+  };
+  const counts = () => {
+    const t = ticks(l), d = doneCount(l), n = l.items.length;
+    $("#count").textContent = `${d} of ${n}`; $("#bar").style.width = pct(d, n) + "%"; $("#allDone").hidden = !n || d < n;
+    secs.forEach(s => { const left = s.items.filter(i => !isDone(t, i)).length, c = document.querySelector(`[data-sec="${s.id}"]`), e = $("#s-" + s.id);
+      c.querySelector(".n").textContent = left || "✓"; c.classList.toggle("all", !left);
+      e.classList.toggle("complete", !left); e.querySelector("h2 .n").textContent = left ? `${left} left` : "done"; });
+  };
+  opts(); counts();
+  $("#oHide").onclick = () => { store.set("sl-hide", !store.get("sl-hide", false)); opts(); };
+  $("#oAmt").onclick = () => { store.set("sl-amounts", !store.get("sl-amounts", false)); opts(); };
+  $("#oReset").onclick = () => { const old = ticks(l); if (!Object.keys(old).length) return toast("Nothing is ticked");
+    store.set(tKey(l), {}); keepScroll(); toast("Ticks cleared", "Undo", () => { store.set(tKey(l), old); keepScroll(); }); };
+  document.querySelectorAll(".chip").forEach(c => c.onclick = () => {
+    const e = $("#s-" + c.dataset.sec);
+    if (e.offsetParent === null) return toast("Everything here is ticked");
+    e.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"}); });
+  $("#secs").onclick = ev => {
+    const b = ev.target.closest(".row"); if (!b) return;
+    const i = l.items.find(x => x.id === b.dataset.id), t = ticks(l), on = !isDone(t, i), before = t[i.id];
+    if (on) t[i.id] = i.buy; else delete t[i.id];
+    store.set(tKey(l), t);
+    b.setAttribute("aria-checked", on); b.parentElement.classList.toggle("done", on); b.querySelector(".changed")?.remove(); counts();
+    if (on && store.get("sl-hide", false)) toast(`${i.name} ticked`, "Undo", () => { const t = ticks(l); if (before === undefined) delete t[i.id]; else t[i.id] = before; store.set(tKey(l), t); keepScroll(); });
+  };
+}
+
+/* ---------- routing ---------- */
+const BASKET = '<path d="M3 10h18l-2 10H5L3 10zM8 10l3-6M16 10l-3-6M9.5 13.5v3M14.5 13.5v3"/>', BACK = '<path d="M15 5l-7 7 7 7"/>';
+function render(){
+  if (!data) return;
+  const id = decodeURIComponent(location.hash.replace(/^#\/?/, "")), l = data.lists.find(x => x.id === id);
+  $("#brandIcon").innerHTML = id ? BACK : BASKET; $("#brandText").textContent = id ? "All lists" : "Shopping Lists";
+  document.title = l ? l.title : "Shopping Lists";
+  if (l) listView(l); else if (id) $("#app").innerHTML = `<p class="msg">This list doesn't exist any more.<br><a href="#/">See all lists</a></p>`; else overview();
+  wake.active = !!l; if (l) wake.acquire(); else wake.release(); wake.render();
+}
+function keepScroll(){ const y = scrollY, open = $(".notes")?.open; render(); if (open && $(".notes")) $(".notes").open = true; scrollTo(0, y); }
+
+/* ---------- loading: picks up changes whenever the page is reopened ---------- */
+async function load(){
+  lastLoad = Date.now();
+  try{
+    const r = await fetch("lists.json", {cache:"no-cache"}); if (!r.ok) throw new Error(r.status);
+    const text = await r.text(); if (text === raw) return;
+    const first = !data; data = JSON.parse(text); raw = text;
+    if (first) render(); else { keepScroll(); toast("List updated"); }
+  }catch(e){
+    if (!data){ $("#app").innerHTML = `<p class="msg">The lists couldn't be loaded. Check your connection.<br><br><button class="opt" id="retry">Try again</button></p>`; $("#retry").onclick = load; }
+  }
+}
+
+/* ---------- screen on, theme, text size ---------- */
+const wake = {
+  ok: "wakeLock" in navigator, lock: null, active: false, busy: false,
+  async acquire(){
+    if (!this.ok || !this.active || this.lock || this.busy || !store.get("sl-wake", true) || document.visibilityState !== "visible") return;
+    this.busy = true;
+    try{ const k = await navigator.wakeLock.request("screen"); this.lock = k; k.addEventListener("release", () => { if (this.lock === k) this.lock = null; this.render(); }); }catch(e){}
+    this.busy = false; if (!this.active) this.release(); this.render();
+  },
+  release(){ const k = this.lock; this.lock = null; if (k) k.release().catch(() => {}); },
+  render(){ $("#wakeBtn").hidden = !this.ok || !this.active; $("#wakeBtn").setAttribute("aria-pressed", !!this.lock); }
+};
+$("#wakeBtn").onclick = async ev => { ev.stopPropagation();
+  if (wake.lock){ store.set("sl-wake", false); wake.release(); wake.render(); toast("Screen can sleep again"); }
+  else { store.set("sl-wake", true); await wake.acquire(); toast(wake.lock ? "Screen will stay on" : "This browser didn't allow keeping the screen on"); } };
+document.addEventListener("click", ev => { if (!ev.target.closest("#wakeBtn")) wake.acquire(); });
+const SIZES = [106.25, 118.75, 131.25];
+const size = () => document.documentElement.style.fontSize = SIZES[store.get("sl-size", 0) % 3] + "%";
+size(); $("#sizeBtn").onclick = () => { store.set("sl-size", (store.get("sl-size", 0) + 1) % 3); size(); };
+$("#themeBtn").onclick = () => {
+  const cur = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light"), next = cur === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next; store.set("sl-theme", next); };
+
+addEventListener("hashchange", () => { render(); scrollTo(0, 0); });
+addEventListener("storage", e => { if (e.key && e.key.startsWith("sl-ticks:")) keepScroll(); });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible"){ wake.acquire(); if (Date.now() - lastLoad > 15000) load(); } });
+addEventListener("online", load);
+load();
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>
