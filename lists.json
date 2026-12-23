@@ -72,7 +72,7 @@
    "id": "christmas-2026",
    "title": "Christmas 2026",
    "date": "2026-12-24",
-   "updated": "2026-12-23T23:36:59+01:00",
+   "updated": "2026-12-23T23:49:18+01:00",
    "notes": [
     "Shops usually close early on 24 December and stay shut on the 25th and 26th. Check your store's hours.",
     "Look at the corn, salt and spices at home before you leave."
@@ -381,15 +381,24 @@
      "id": "canned-tomatoes",
      "section": "jars",
      "name": "Canned tomatoes",
-     "buy": "2 cans",
+     "buy": "3 cans",
      "uses": [
       {
        "recipe": "Meals 24th/25th",
        "amounts": [
         "2 cans"
        ]
+      },
+      {
+       "recipe": "Lasagna",
+       "amounts": [
+        "397 g can",
+        "14 oz can"
+       ],
+       "note": "crushed"
       }
-     ]
+     ],
+     "note": "1 of the 3 must be crushed/chopped (≈ 400 g), for the lasagna."
     },
     {
      "id": "sardines",
@@ -502,9 +511,18 @@
         "240 ml",
         "1 cup"
        ]
+      },
+      {
+       "recipe": "Lasagna",
+       "amounts": [
+        "13–50 g",
+        "15–60 ml",
+        "1 tbsp–¼ cup"
+       ],
+       "note": "to taste, optional"
       }
      ],
-     "need": "650 g"
+     "need": "663–700 g"
     },
     {
      "id": "icing-sugar",
@@ -772,6 +790,10 @@
         "¼ tsp"
        ],
        "note": "plus 1 pinch"
+      },
+      {
+       "recipe": "Lasagna",
+       "note": "to taste"
       }
      ]
     },
@@ -823,6 +845,273 @@
       }
      ],
      "note": "Or make it at home."
+    },
+    {
+     "id": "onion",
+     "section": "produce",
+     "name": "Onion",
+     "buy": "1",
+     "uses": [
+      {
+       "recipe": "Lasagna",
+       "amounts": [
+        "½ medium",
+        "180 ml",
+        "¾ cup"
+       ],
+       "note": "diced"
+      }
+     ]
+    },
+    {
+     "id": "bell-pepper",
+     "section": "produce",
+     "name": "Bell pepper",
+     "buy": "1 large",
+     "uses": [
+      {
+       "recipe": "Lasagna",
+       "amounts": [
+        "½ large",
+        "180 ml",
+        "¾ cup"
+       ],
+       "note": "diced"
+      }
+     ],
+     "note": "Green, red or yellow."
+    },
+    {
+     "id": "garlic",
+     "section": "produce",
+     "name": "Garlic",
+     "buy": "1 bulb",
+     "uses": [
+      {
+       "recipe": "Lasagna",
+       "amounts": [
+        "2 cloves"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "fresh-oregano",
+     "section": "produce",
+     "name": "Fresh oregano",
+     "buy": "1 bunch",
+     "uses": [
+      {
+       "recipe": "Lasagna",
+       "amounts": [
+        "30 ml",
+        "2 tbsp"
+       ],
+       "note": "chopped"
+      }
+     ],
+     "note": "Or dried: 10 ml / 2 tsp."
+    },
+    {
+     "id": "fresh-parsley",
+     "section": "produce",
+     "name": "Fresh parsley",
+     "buy": "1 bunch",
+     "uses": [
+      {
+       "recipe": "Lasagna",
+       "amounts": [
+        "60 ml",
+        "¼ cup"
+       ],
+       "note": "chopped and packed"
+      }
+     ],
+     "note": "Preferably flat-leaf."
+    },
+    {
+     "id": "ricotta",
+     "section": "chilled",
+     "name": "Ricotta",
+     "buy": "2 × 250 g",
+     "uses": [
+      {
+       "recipe": "Lasagna",
+       "amounts": [
+        "420 g",
+        "15 oz"
+       ]
+      }
+     ],
+     "need": "420 g"
+    },
+    {
+     "id": "mozzarella",
+     "section": "chilled",
+     "name": "Mozzarella",
+     "buy": "5 × 150 g",
+     "uses": [
+      {
+       "recipe": "Lasagna",
+       "amounts": [
+        "675 g",
+        "1½ lb",
+        "24 oz"
+       ],
+       "note": "grated or sliced"
+      }
+     ],
+     "need": "675 g",
+     "note": "Or ≈ 700 g grated. Drain fresh balls well."
+    },
+    {
+     "id": "parmesan",
+     "section": "chilled",
+     "name": "Parmesan",
+     "buy": "1 piece, ≈ 120 g+",
+     "uses": [
+      {
+       "recipe": "Lasagna",
+       "amounts": [
+        "112 g",
+        "¼ lb",
+        "4 oz"
+       ],
+       "note": "freshly grated"
+      }
+     ],
+     "need": "112 g"
+    },
+    {
+     "id": "minced-beef",
+     "section": "meat",
+     "name": "Minced beef",
+     "buy": "500 g",
+     "uses": [
+      {
+       "recipe": "Lasagna",
+       "amounts": [
+        "450 g",
+        "1 lb"
+       ]
+      }
+     ],
+     "need": "450 g",
+     "note": "Chuck, if there is a choice."
+    },
+    {
+     "id": "tomato-sauce",
+     "section": "jars",
+     "name": "Tomato sauce (passata)",
+     "buy": "2 × 500 g",
+     "uses": [
+      {
+       "recipe": "Lasagna",
+       "amounts": [
+        "794 g",
+        "28 oz can"
+       ]
+      }
+     ],
+     "need": "794 g",
+     "note": "Plain passata is the closest match to US tomato sauce."
+    },
+    {
+     "id": "tomato-paste",
+     "section": "jars",
+     "name": "Tomato paste",
+     "buy": "1 tube",
+     "uses": [
+      {
+       "recipe": "Lasagna",
+       "amounts": [
+        "84 g",
+        "3 oz",
+        "half a 170 g / 6 oz can"
+       ]
+      }
+     ],
+     "need": "84 g"
+    },
+    {
+     "id": "lasagne-sheets",
+     "section": "dry",
+     "name": "Lasagne sheets, dried",
+     "buy": "1 pack",
+     "uses": [
+      {
+       "recipe": "Lasagna",
+       "amounts": [
+        "225 g",
+        "½ lb"
+       ]
+      }
+     ],
+     "need": "225 g",
+     "note": "You need 9 unbroken sheets."
+    },
+    {
+     "id": "olive-oil",
+     "section": "dry",
+     "name": "Extra-virgin olive oil",
+     "buy": "1 small bottle",
+     "uses": [
+      {
+       "recipe": "Lasagna",
+       "amounts": [
+        "10 ml",
+        "2 tsp"
+       ]
+      }
+     ],
+     "note": "Check at home first."
+    },
+    {
+     "id": "wine-vinegar",
+     "section": "dry",
+     "name": "Red or white wine vinegar",
+     "buy": "1 small bottle",
+     "uses": [
+      {
+       "recipe": "Lasagna",
+       "amounts": [
+        "15 ml",
+        "1 tbsp"
+       ]
+      }
+     ],
+     "note": "Check at home first."
+    },
+    {
+     "id": "italian-seasoning",
+     "section": "dry",
+     "name": "Italian seasoning",
+     "buy": "1 jar",
+     "uses": [
+      {
+       "recipe": "Lasagna",
+       "amounts": [
+        "15 ml",
+        "1 tbsp"
+       ]
+      }
+     ],
+     "note": "Check at home first."
+    },
+    {
+     "id": "garlic-powder",
+     "section": "dry",
+     "name": "Garlic powder or garlic salt",
+     "buy": "1 jar",
+     "uses": [
+      {
+       "recipe": "Lasagna",
+       "amounts": [
+        "1 pinch"
+       ]
+      }
+     ],
+     "note": "Check at home first."
     }
    ]
   }
