@@ -18,7 +18,9 @@
 :root{
   --bg:#fff;--surface:#f2f9fa;--surface-2:#e4f3f5;--ink:#0f2a31;--muted:#4b6268;--line:#d3e5e8;
   --deep:#003f4f;--teal:#006f7f;--aqua:#00cfcf;--accent:#006f7f;--done:#667f85;--warn-bg:#fff3d6;--warn-ink:#6b4700;
-  --bar:3.5rem;
+  --scale:1;
+  --u:calc(1rem / var(--scale));   /* ignores the text-size setting: used for the top bar and section bar */
+  --bar:calc(3.5 * var(--u));
   --body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --display:"Fraunces",Georgia,"Times New Roman",serif;
   color-scheme:light;
@@ -31,26 +33,29 @@
   --accent:#5fe3e3;--done:#7f9ca2;--warn-bg:#3b2f10;--warn-ink:#ffdf9a;color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{font-size:106.25%;-webkit-text-size-adjust:100%}
+html{font-size:calc(106.25% * var(--scale));-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.45;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit}
 a{color:var(--accent)}
 :focus-visible{outline:3px solid var(--aqua);outline-offset:2px;border-radius:4px}
 .wrap{max-width:62rem;margin:0 auto;padding:0 1rem}
 
+.appbar,.tools{font-size:var(--u)}
 .appbar{position:sticky;top:0;z-index:30;background:var(--deep);color:#fff;padding-top:env(safe-area-inset-top)}
-.appbar .wrap{height:var(--bar);display:flex;align-items:center;gap:.25rem}
-.brand{flex:1;min-width:0;display:flex;align-items:center;gap:.5rem;color:inherit;text-decoration:none;font-family:var(--display);font-weight:650;font-size:1.2rem}
+.appbar .wrap{height:var(--bar);display:flex;align-items:center;gap:calc(.25 * var(--u))}
+.brand{flex:1;min-width:0;display:flex;align-items:center;gap:calc(.5 * var(--u));color:inherit;text-decoration:none;font-family:var(--display);font-weight:650;font-size:calc(1.2 * var(--u))}
 .brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand svg{flex:none}
-.ib{flex:none;display:inline-flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;border:0;border-radius:50%;background:none;color:#fff;cursor:pointer}
+.ib{flex:none;display:inline-flex;align-items:center;justify-content:center;width:calc(2.6 * var(--u));height:calc(2.75 * var(--u));border:0;border-radius:50%;background:none;color:#fff;cursor:pointer}
+.ib:disabled{opacity:.4;cursor:default}
+.ib .sm{font-size:calc(.85 * var(--u))}.ib .lg{font-size:calc(1.2 * var(--u))}
 .ib[aria-pressed="true"]{background:var(--aqua);color:var(--deep)}
 .ib svg,.brand svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 
 h1{font-family:var(--display);font-weight:650;font-size:clamp(1.8rem,6vw,2.6rem);line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
 .head{padding-top:1.4rem;padding-bottom:1rem}
 .head p{margin:.4rem 0 0;color:var(--muted)}
-.meter{height:.45rem;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.meter{height:calc(.45 * var(--u));border-radius:99px;background:var(--surface-2);overflow:hidden}
 .meter i{display:block;height:100%;background:var(--teal);border-radius:99px;transition:width .2s}
 
 /* overview */
@@ -68,21 +73,21 @@ h1{font-family:var(--display);font-weight:650;font-size:clamp(1.8rem,6vw,2.6rem)
 .notes summary{font-weight:700;cursor:pointer}
 .notes ul{margin:.5rem 0 0;padding-left:1.1rem}
 .notes li{margin:.3rem 0}
-.tools{position:sticky;top:calc(var(--bar) + env(safe-area-inset-top));z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:.6rem 0 .55rem}
-.tools .r1{display:flex;align-items:center;gap:.6rem}
+.tools{position:sticky;top:calc(var(--bar) + env(safe-area-inset-top));z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(.6 * var(--u)) 0 calc(.55 * var(--u))}
+.tools .r1{display:flex;align-items:center;gap:calc(.6 * var(--u))}
 .count{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
 .tools .meter{flex:1}
-.chips{display:flex;gap:.45rem;overflow-x:auto;margin-top:.55rem;scrollbar-width:none}
+.chips{display:flex;gap:calc(.45 * var(--u));overflow-x:auto;margin-top:calc(.55 * var(--u));scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;display:inline-flex;align-items:center;gap:.35rem;height:2.6rem;padding:0 .8rem;border:1px solid var(--line);border-radius:99px;background:var(--bg);font-size:.95rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.chip{flex:none;display:inline-flex;align-items:center;gap:calc(.35 * var(--u));height:calc(2.6 * var(--u));padding:0 calc(.8 * var(--u));border:1px solid var(--line);border-radius:99px;background:var(--bg);font-size:calc(.95 * var(--u));font-weight:700;cursor:pointer;white-space:nowrap}
 .chip .n{color:var(--muted);font-weight:400}
 .chip.all{color:var(--done);background:var(--surface)}
 .opts{display:flex;flex-wrap:wrap;gap:.5rem;padding:.9rem 0 0}
 .opt{height:2.6rem;padding:0 .8rem;border:1px solid var(--line);border-radius:6px;background:var(--surface);font-size:.92rem;cursor:pointer}
 .opt[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
-.sec{padding-top:1.4rem;scroll-margin-top:calc(var(--bar) + 6.2rem + env(safe-area-inset-top))}
+.sec{padding-top:1.4rem;scroll-margin-top:calc(var(--bar) + 6.2 * var(--u) + env(safe-area-inset-top))}
 .sec h2{display:flex;align-items:baseline;gap:.5rem;font-family:var(--display);font-weight:650;font-size:1.35rem;margin:0;padding-bottom:.4rem;border-bottom:3px solid var(--teal)}
-.sec h2 .n{margin-left:auto;font:400 .9rem var(--body);color:var(--muted)}
+.sec h2 .n{margin-left:auto;white-space:nowrap;font:400 .9rem var(--body);color:var(--muted)}
 .cols{display:none}
 .items{list-style:none;margin:0;padding:0}
 .row{display:grid;grid-template-columns:1.6rem minmax(0,1.25fr) minmax(0,1fr);column-gap:.75rem;width:100%;min-height:3.5rem;padding:.75rem .15rem;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer;align-items:start;-webkit-tap-highlight-color:transparent}
@@ -129,7 +134,8 @@ h1{font-family:var(--display);font-weight:650;font-size:clamp(1.8rem,6vw,2.6rem)
 <header class="appbar"><div class="wrap">
   <a class="brand" href="#/" id="brand"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" id="brandIcon"></svg><span id="brandText">Shopping Lists</span></a>
   <button class="ib" id="wakeBtn" type="button" aria-pressed="false" aria-label="Keep screen on" title="Keep screen on" hidden><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></button>
-  <button class="ib" id="sizeBtn" type="button" aria-label="Change text size" title="Change text size"><b>A+</b></button>
+  <button class="ib" id="sizeDown" type="button" aria-label="Smaller text" title="Smaller text"><b class="sm">A−</b></button>
+  <button class="ib" id="sizeUp" type="button" aria-label="Larger text" title="Larger text"><b class="lg">A+</b></button>
   <button class="ib" id="themeBtn" type="button" aria-label="Switch light or dark mode" title="Switch light or dark mode"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
 </div></header>
 <main class="wrap" id="app"><p class="msg">Loading your lists…</p></main>
@@ -280,9 +286,15 @@ $("#wakeBtn").onclick = async ev => { ev.stopPropagation();
   if (wake.lock){ store.set("sl-wake", false); wake.release(); wake.render(); toast("Screen can sleep again"); }
   else { store.set("sl-wake", true); await wake.acquire(); toast(wake.lock ? "Screen will stay on" : "This browser didn't allow keeping the screen on"); } };
 document.addEventListener("click", ev => { if (!ev.target.closest("#wakeBtn")) wake.acquire(); });
-const SIZES = [106.25, 118.75, 131.25];
-const size = () => document.documentElement.style.fontSize = SIZES[store.get("sl-size", 0) % 3] + "%";
-size(); $("#sizeBtn").onclick = () => { store.set("sl-size", (store.get("sl-size", 0) + 1) % 3); size(); };
+const SCALES = [.8, .9, 1, 1.12, 1.25, 1.4];
+let scaleIdx = Math.min(SCALES.length - 1, Math.max(0, store.get("sl-scale", 2)));
+function setScale(i){
+  scaleIdx = i; document.documentElement.style.setProperty("--scale", SCALES[i]);
+  $("#sizeDown").disabled = i === 0; $("#sizeUp").disabled = i === SCALES.length - 1;
+}
+setScale(scaleIdx);
+$("#sizeDown").onclick = () => { setScale(scaleIdx - 1); store.set("sl-scale", scaleIdx); };
+$("#sizeUp").onclick = () => { setScale(scaleIdx + 1); store.set("sl-scale", scaleIdx); };
 $("#themeBtn").onclick = () => {
   const cur = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light"), next = cur === "dark" ? "light" : "dark";
   document.documentElement.dataset.theme = next; store.set("sl-theme", next); };
