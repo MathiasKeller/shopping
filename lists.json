@@ -72,7 +72,7 @@
    "id": "christmas-2026",
    "title": "Christmas 2026",
    "date": "2026-12-24",
-   "updated": "2026-12-23T23:49:18+01:00",
+   "updated": "2026-12-23T23:55:56+01:00",
    "notes": [
     "Shops usually close early on 24 December and stay shut on the 25th and 26th. Check your store's hours.",
     "Look at the corn, salt and spices at home before you leave."
@@ -1112,6 +1112,49 @@
       }
      ],
      "note": "Check at home first."
+    },
+    {
+     "id": "vanilla-coke",
+     "section": "drinks",
+     "name": "Vanilla Coke, cans",
+     "buy": "1 × 6-pack",
+     "uses": [
+      {
+       "recipe": "Extra",
+       "amounts": [
+        "6 cans"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "coca-cola",
+     "section": "drinks",
+     "name": "Coca-Cola",
+     "buy": "1 × 2 l bottle",
+     "uses": [
+      {
+       "recipe": "Extra",
+       "amounts": [
+        "2 l"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sparkling-water",
+     "section": "drinks",
+     "name": "Sparkling water",
+     "buy": "6 × 1.5 l",
+     "uses": [
+      {
+       "recipe": "Extra",
+       "amounts": [
+        "6 × 1.5 l bottles"
+       ]
+      }
+     ],
+     "need": "9 l"
     }
    ]
   }
